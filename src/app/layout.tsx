@@ -11,7 +11,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ko">
-      <body className="bg-emerald-50 text-slate-900 antialiased">{children}</body>
+      <body className="text-slate-900 antialiased">{children}</body>
     </html>
   );
 }

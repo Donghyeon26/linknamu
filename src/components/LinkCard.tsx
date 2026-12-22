@@ -22,7 +22,7 @@ export default function LinkCard({ id, title, url }: Props) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackClick(id)}
-      className="block w-full rounded-2xl border border-emerald-100 bg-white px-6 py-5 text-center text-lg font-semibold sm:py-6 sm:text-xl shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 active:translate-y-0"
+      className="block w-full rounded-3xl border border-white/60 bg-white/35 px-6 py-5 text-center text-base font-semibold tracking-tight text-slate-800 shadow-[0_8px_24px_-12px_rgb(49_46_129/0.25),inset_0_1px_0_rgb(255_255_255/0.7)] backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 hover:bg-white/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 active:bg-white/65 sm:text-lg"
     >
       {title}
     </a>

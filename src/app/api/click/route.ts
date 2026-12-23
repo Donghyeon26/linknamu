@@ -21,10 +21,14 @@ export async function POST(request: Request) {
 
   try {
     const db = await getDb();
-    await db
+    const doc = await db
       .collection<ClickDoc>("clicks")
-      .updateOne({ _id: linkId }, { $inc: { count: 1 }, $set: { updatedAt: new Date() } }, { upsert: true });
-    return new NextResponse(null, { status: 204 });
+      .findOneAndUpdate(
+        { _id: linkId },
+        { $inc: { count: 1 }, $set: { updatedAt: new Date() } },
+        { upsert: true, returnDocument: "after" },
+      );
+    return NextResponse.json({ id: linkId, clicks: doc?.count ?? 0 });
   } catch (err) {
     console.error("클릭 기록 실패:", err);
     return NextResponse.json({ error: "클릭을 기록하지 못했습니다." }, { status: 500 });
